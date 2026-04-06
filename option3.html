@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Primary SEO -->
+  <title>RAWWCUTS — Raluis Gonzalez | Barber in Boca Raton, FL</title>
+  <meta name="description" content="RAWWCUTS by Raluis Gonzalez. Precision cuts, skin fades, and beard sculpts in Boca Raton, South Florida. 5.0 star rated. Book your appointment on Booksy.">
+  <meta name="keywords" content="barber Boca Raton, skin fade Boca Raton, haircut Boca Raton, RAWWCUTS, Raluis Gonzalez, best barber South Florida, precision cuts, beard trim Boca Raton, blowout fade">
+  <meta name="author" content="Raluis Gonzalez">
+  <link rel="canonical" href="https://rawwcuts.com/">
+
+  <!-- Open Graph (Facebook, iMessage, WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rawwcuts.com/">
+  <meta property="og:title" content="RAWWCUTS — Raluis Gonzalez | Barber in Boca Raton">
+  <meta property="og:description" content="Precision cuts, skin fades & beard sculpts in Boca Raton, FL. 5.0 rated. Book with Raluis Gonzalez on Booksy.">
+  <meta property="og:image" content="Photos/Hero.jpeg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="RAWWCUTS">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RAWWCUTS — Raluis Gonzalez | Barber in Boca Raton">
+  <meta name="twitter:description" content="Precision cuts, skin fades & beard sculpts in Boca Raton, FL. 5.0 rated. Book on Booksy.">
+  <meta name="twitter:image" content="Photos/Hero.jpeg">
+
+  <!-- Local Business Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "RAWWCUTS",
+    "description": "Precision cuts, skin fades, and beard sculpts by Raluis Gonzalez in Boca Raton, South Florida.",
+    "url": "https://rawwcuts.com",
+    "telephone": "",
+    "priceRange": "$50–$80",
+    "image": "Photos/Hero.jpeg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "7112 Beracasa Way, Suite 135",
+      "addressLocality": "Boca Raton",
+      "addressRegion": "FL",
+      "postalCode": "33433",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 26.3559,
+      "longitude": -80.1378
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "50",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "sameAs": [
+      "https://booksy.com/en-us/597339_rawwcuts_barber-shop_15945_boca-raton"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    :root {
+      --ink:    #0D0D0D;
+      --cream:  #F0EBE1;
+      --cream40: rgba(240,235,225,0.4);
+      --cream20: rgba(240,235,225,0.2);
+      --cream08: rgba(240,235,225,0.08);
+      --red:    #C8003C;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+
+    body {
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'DM Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    /* page hidden until loader done */
+    #page { visibility: hidden; }
+
+    /* ── GRAIN CANVAS ── */
+    #grain {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 99998;
+    }
+
+    /* ── LOADER ── */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--ink);
+      display: flex; flex-direction: column;
+      align-items: flex-start; justify-content: center;
+      padding: 0 clamp(32px, 8vw, 120px);
+      z-index: 999999;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #loader.done { opacity: 0; visibility: hidden; }
+    #loader-quote {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(2rem, 5.5vw, 5rem);
+      font-weight: 400; font-style: italic;
+      line-height: 1.15;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      max-width: 820px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    #loader-quote.on { opacity: 1; transform: translateY(0); }
+    #loader-attr {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-top: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease 0.15s;
+    }
+    #loader-attr.on { opacity: 1; }
+
+    /* ── NAV SPINNER ── */
+    #nav-spinner {
+      display: block;
+      width: 72px; height: 72px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .spinner-ring {
+      width: 100%; height: 100%;
+      animation: spin 11s linear infinite;
+    }
+    .spinner-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      fill: rgba(240,235,225,0.7);
+      letter-spacing: 0.08em;
+    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @media (max-width: 900px) {
+      #nav-spinner { width: 56px; height: 56px; }
+    }
+
+    /* ── NAV ── */
+    #nav {
+      position: fixed; inset: 0 0 auto 0;
+      z-index: 800;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 26px 48px;
+      transition: padding 0.4s ease;
+    }
+    #nav.stuck {
+      padding: 16px 48px;
+      background: rgba(13,13,13,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--cream08);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.26em; text-transform: uppercase;
+      color: var(--cream); text-decoration: none;
+    }
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--cream40);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-book {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink); background: var(--cream);
+      padding: 10px 24px; text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .nav-book:hover { background: var(--red); color: var(--cream); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh; min-height: 680px;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 48px 80px;
+      overflow: hidden;
+    }
+    .hero-photo {
+      position: absolute; inset: 0;
+      background: url('Photos/Hero.jpeg') center 28% / cover no-repeat;
+      filter: grayscale(30%) contrast(1.2) brightness(0.55);
+      opacity: 0.85;
+      will-change: transform;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to top, var(--ink) 0%, rgba(13,13,13,0.3) 45%, transparent 75%),
+        linear-gradient(to right, rgba(13,13,13,0.5) 0%, transparent 60%);
+    }
+    /* Ghost watermark */
+    .hero-ghost {
+      position: absolute;
+      right: -2vw; bottom: -4vh;
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(160px, 28vw, 380px);
+      font-weight: 400;
+      line-height: 0.85;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(240,235,225,0.05);
+      letter-spacing: -0.04em;
+      pointer-events: none; user-select: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      font-size: 0.62rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--cream40);
+      margin-bottom: 16px;
+    }
+    .hero-h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(56px, 9vw, 120px);
+      font-weight: 400; line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+    }
+    .hero-h1 em { color: var(--red); font-style: italic; }
+    .hero-sub {
+      margin-top: 20px;
+      font-size: 0.65rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--cream40);
+    }
+    .hero-cta {
+      display: inline-block; margin-top: 40px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink); background: var(--cream);
+      padding: 14px 36px; text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .hero-cta:hover { background: var(--red); color: var(--cream); }
+    /* Rating badge */
+    .hero-badge {
+      position: absolute; bottom: 80px; right: 48px;
+      z-index: 2; text-align: right;
+    }
+    .badge-num {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(52px, 6vw, 80px);
+      font-weight: 400; line-height: 1;
+      color: var(--cream);
+    }
+    .badge-stars { color: var(--red); font-size: 0.75rem; letter-spacing: 3px; margin-top: 4px; }
+    .badge-lbl {
+      font-size: 0.5rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--cream40);
+      margin-top: 4px;
+    }
+    .hero-scroll-hint {
+      position: absolute; bottom: 44px; left: 48px;
+      font-size: 0.5rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--cream20);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .scroll-bar {
+      width: 1px; height: 44px;
+      background: linear-gradient(to bottom, var(--cream40), transparent);
+      animation: scrollp 2.2s ease-in-out infinite;
+    }
+    @keyframes scrollp {
+      0%,100% { opacity: 0.3; transform: scaleY(0.6); }
+      50%      { opacity: 1;   transform: scaleY(1); }
+    }
+
+    /* ── TICKER ── */
+    #ticker {
+      overflow: hidden; padding: 40px 0;
+      border-top: 1px solid var(--cream08);
+      border-bottom: 1px solid var(--cream08);
+      position: relative;
+    }
+    #ticker::before, #ticker::after {
+      content: ''; position: absolute;
+      top: 0; bottom: 0; width: 100px; z-index: 2; pointer-events: none;
+    }
+    #ticker::before { left: 0;  background: linear-gradient(to right, var(--ink), transparent); }
+    #ticker::after  { right: 0; background: linear-gradient(to left,  var(--ink), transparent); }
+    .t-belt {
+      display: flex; width: max-content;
+      animation: belt 52s linear infinite;
+    }
+    .t-belt:hover { animation-play-state: paused; }
+    @keyframes belt { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .tc {
+      flex-shrink: 0; width: 320px;
+      padding: 0 28px;
+      border-right: 1px solid var(--cream08);
+    }
+    .tc-stars { color: var(--red); font-size: 0.55rem; letter-spacing: 3px; margin-bottom: 10px; }
+    .tc-text  { font-family: 'Instrument Serif', serif; font-size: 0.95rem; line-height: 1.6; color: rgba(240,235,225,0.65); }
+    .tc-who   { font-size: 0.52rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream40); margin-top: 10px; }
+
+    /* ── SECTION LABELS ── */
+    .s-eyebrow {
+      font-size: 0.6rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--cream40);
+      margin-bottom: 16px; display: block;
+    }
+    .s-heading {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(44px, 6vw, 80px);
+      font-weight: 400; line-height: 0.93;
+      letter-spacing: -0.02em; color: var(--cream);
+    }
+    .s-heading em { color: var(--red); font-style: italic; }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 120px 48px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 96px; align-items: center;
+      position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--cream08);
+    }
+    .about-ghost {
+      position: absolute; right: -2vw; top: -4vh;
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(160px, 26vw, 340px);
+      font-weight: 400; line-height: 1;
+      color: rgba(240,235,225,0.018);
+      letter-spacing: -0.04em;
+      pointer-events: none; user-select: none;
+    }
+    .about-copy {
+      font-size: 0.88rem; line-height: 1.85;
+      color: var(--cream40); margin-top: 24px;
+    }
+    .about-copy em { color: var(--cream); font-style: normal; }
+    .about-cta {
+      display: inline-block; margin-top: 36px;
+      font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink); background: var(--cream);
+      padding: 12px 28px; text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .about-cta:hover { background: var(--red); color: var(--cream); }
+    .about-pull {
+      position: relative; z-index: 2;
+      padding-left: 48px;
+      border-left: 1px solid var(--cream08);
+    }
+    .about-pull-q {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+      font-weight: 400; font-style: italic;
+      line-height: 1.3; color: var(--cream);
+      letter-spacing: -0.01em;
+    }
+    .about-pull-attr {
+      margin-top: 28px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .about-pull-rule { width: 24px; height: 1px; background: var(--red); flex-shrink: 0; }
+    .about-pull-who {
+      font-size: 0.6rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--red);
+    }
+    @media (max-width: 900px) {
+      #about { grid-template-columns: 1fr; gap: 52px; padding: 88px 24px; }
+      .about-pull { padding-left: 24px; }
+    }
+    .stat-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--cream08);
+    }
+    .stat {
+      background: var(--ink); padding: 36px 28px;
+      position: relative;
+    }
+    .stat::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(to right, var(--red), transparent);
+    }
+    .stat-n {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(40px, 5vw, 60px);
+      font-weight: 400; line-height: 1; color: var(--cream);
+    }
+    .stat-l {
+      font-size: 0.52rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--cream40);
+      margin-top: 8px; display: block;
+    }
+
+    /* ── SERVICES LIST ── */
+    #services {
+      padding: 120px 48px 60px;
+      position: relative;
+    }
+    .services-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; padding-bottom: 52px;
+      border-bottom: 1px solid var(--cream08);
+      margin-bottom: 0; gap: 48px;
+    }
+    .services-intro {
+      font-size: 0.82rem; line-height: 1.85;
+      color: var(--cream40); margin-top: 20px;
+      max-width: 52ch;
+    }
+    .svc-list {
+      list-style: none;
+    }
+    .svc-row {
+      display: grid;
+      grid-template-columns: 3rem 1fr auto auto;
+      align-items: center;
+      gap: 0 32px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--cream08);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s ease;
+      cursor: default;
+      position: relative;
+    }
+    .svc-row::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--cream08);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .svc-row:hover::after { opacity: 1; }
+    .svc-row-idx {
+      font-size: 0.55rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--cream40);
+    }
+    .svc-row-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 400; line-height: 1.1;
+      color: var(--cream); letter-spacing: -0.01em;
+    }
+    .svc-row-desc {
+      font-size: 0.7rem; color: var(--cream40);
+      line-height: 1.5; margin-top: 4px;
+    }
+    .svc-row-meta {
+      text-align: right;
+      font-size: 0.62rem; letter-spacing: 0.14em;
+      color: var(--cream40); white-space: nowrap;
+    }
+    .svc-row-price {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 400; color: var(--red);
+      white-space: nowrap; text-align: right;
+    }
+    .svc-book-btn {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink); background: var(--cream);
+      padding: 12px 28px; text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .svc-book-btn:hover { background: var(--red); color: var(--cream); }
+    @media (max-width: 900px) {
+      #services { padding: 80px 24px; }
+      .svc-row { grid-template-columns: 2rem 1fr auto; gap: 0 16px; }
+      .svc-row-meta { display: none; }
+    }
+
+    /* ── WORK CAROUSEL ── */
+    #work {
+      padding: 60px 0 0;
+    }
+    .work-header {
+      padding: 0 48px 52px;
+      display: flex; justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--cream08);
+    }
+    .work-meta {
+      font-size: 0.58rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--cream40);
+      padding-bottom: 4px;
+    }
+    .work-carousel {
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .work-belt {
+      display: flex; gap: 2px;
+      animation: work-scroll 40s linear infinite;
+      width: max-content;
+    }
+    .work-belt:hover { animation-play-state: paused; }
+    @keyframes work-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .w-slide {
+      flex-shrink: 0;
+      width: 340px; height: 440px;
+      overflow: hidden; position: relative;
+    }
+    .w-slide img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: grayscale(35%) contrast(1.15) brightness(0.8);
+      transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    .w-slide:hover img {
+      filter: grayscale(0%) contrast(1.05) brightness(0.9);
+      transform: scale(1.04);
+    }
+
+    /* ── REVIEWS ── */
+    #reviews {
+      padding: 120px 48px;
+      position: relative; overflow: hidden;
+    }
+    .reviews-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 60px;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .reviews-rating {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(52px, 7vw, 80px);
+      font-weight: 400; line-height: 1; color: var(--cream);
+    }
+    .reviews-rating-stars { color: var(--red); font-size: 0.75rem; letter-spacing: 3px; }
+    .reviews-rating-lbl {
+      font-size: 0.52rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--cream40);
+      margin-top: 6px;
+    }
+    .review-feature {
+      padding: 60px; border: 1px solid var(--cream08);
+      position: relative; margin-bottom: 2px;
+    }
+    .review-feature::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(to right, var(--red), transparent 60%);
+    }
+    .rf-qmark {
+      font-family: 'Instrument Serif', serif;
+      font-size: 120px; line-height: 0.5;
+      color: rgba(240,235,225,0.06); font-weight: 400;
+    }
+    .rf-text {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(20px, 2.5vw, 30px);
+      font-weight: 400; line-height: 1.5;
+      color: var(--cream); margin-top: 8px; max-width: 840px;
+      font-style: italic;
+    }
+    .rf-attr {
+      margin-top: 28px; display: flex; align-items: center; gap: 16px;
+    }
+    .rf-rule { width: 28px; height: 1px; background: var(--red); }
+    .rf-who {
+      font-size: 0.62rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--cream40);
+    }
+    .review-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 2px; background: #000;
+    }
+    .r-card {
+      background: var(--ink); padding: 36px 28px;
+      position: relative;
+      transition: background 0.25s ease;
+    }
+    .r-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(to right, var(--red), transparent);
+      opacity: 0; transition: opacity 0.25s ease;
+    }
+    .r-card:hover { background: #161616; }
+    .r-card:hover::before { opacity: 1; }
+    .r-stars { color: var(--red); font-size: 0.6rem; letter-spacing: 3px; margin-bottom: 16px; }
+    .r-text  { font-family: 'Instrument Serif', serif; font-size: 0.95rem; line-height: 1.65; font-style: italic; color: rgba(240,235,225,0.6); }
+    .r-auth  { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--cream08); }
+    .r-name  { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream); }
+    .r-svc   { font-size: 0.6rem; color: var(--cream40); margin-top: 2px; }
+
+    /* ── BOOK ── */
+    #book {
+      padding: 160px 48px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .book-ghost {
+      position: absolute;
+      inset: 0; display: flex;
+      align-items: center; justify-content: center;
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(100px, 20vw, 280px);
+      font-weight: 400; line-height: 1;
+      color: rgba(240,235,225,0.025);
+      letter-spacing: -0.04em;
+      pointer-events: none; user-select: none;
+    }
+    .book-inner { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; }
+    .book-h {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(56px, 9vw, 120px);
+      font-weight: 400; line-height: 0.9;
+      letter-spacing: -0.02em; color: var(--cream);
+    }
+    .book-h em { color: var(--red); font-style: italic; }
+    .book-sub {
+      font-size: 0.78rem; line-height: 1.8;
+      color: var(--cream40); margin: 28px auto 0; max-width: 440px;
+    }
+    .book-btns {
+      display: flex; justify-content: center;
+      gap: 14px; margin-top: 48px; flex-wrap: wrap;
+    }
+    .book-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink); background: var(--cream);
+      padding: 14px 40px; text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .book-btn:hover { background: var(--red); color: var(--cream); }
+    .book-btn.ghost {
+      background: transparent; color: var(--cream);
+      border: 1px solid var(--cream20);
+    }
+    .book-btn.ghost:hover { border-color: var(--red); color: var(--red); }
+    .book-address {
+      display: block; margin-top: 24px;
+      font-size: 0.6rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--cream40);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .book-address:hover { color: var(--cream); }
+
+    /* ── MARQUEE STRIP ── */
+    .mq-strip {
+      overflow: hidden; padding: 14px 0;
+      border-top: 1px solid var(--cream08);
+      border-bottom: 1px solid var(--cream08);
+    }
+    .mq-inner {
+      display: flex; width: max-content;
+      animation: mq-run 22s linear infinite;
+    }
+    @keyframes mq-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .mq-item {
+      display: flex; align-items: center; gap: 36px;
+      padding: 0 36px; flex-shrink: 0;
+      font-size: 0.52rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--cream40);
+    }
+    .mq-dot { width: 3px; height: 3px; background: var(--red); border-radius: 50%; }
+
+    /* ── FOOTER ── */
+    #footer {
+      padding: 36px 48px;
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 24px; flex-wrap: wrap;
+      border-top: 1px solid var(--cream08);
+    }
+    .ft-logo {
+      font-size: 0.75rem; letter-spacing: 0.26em;
+      text-transform: uppercase; color: var(--cream40);
+    }
+    .ft-copy { font-size: 0.55rem; color: rgba(240,235,225,0.2); }
+    .ft-address {
+      font-size: 0.52rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(240,235,225,0.2);
+      text-decoration: none; transition: color 0.2s ease;
+    }
+    .ft-address:hover { color: var(--cream40); }
+    .ft-nav  { display: flex; gap: 24px; }
+    .ft-nav a {
+      font-size: 0.55rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--cream40);
+      text-decoration: none; transition: color 0.2s ease;
+    }
+    .ft-nav a:hover { color: var(--cream); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #nav { padding: 18px 24px; }
+      #nav.stuck { padding: 14px 24px; }
+      .nav-links { display: none; }
+      #hero { padding: 0 24px 72px; }
+      .hero-badge { right: 24px; }
+      .hero-scroll-hint { left: 24px; }
+      #about { grid-template-columns: 1fr; gap: 52px; padding: 88px 24px; }
+      .svc-panel { grid-template-columns: 1fr; padding: 88px 24px 80px; align-content: start; gap: 24px; overflow: hidden; }
+      .svc-photo-wrap { max-height: 40vh; aspect-ratio: 16/9; }
+      .work-header { padding: 0 24px 40px; }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .w-cell.wide { grid-column: span 2; }
+      #reviews { padding: 88px 24px; }
+      .review-feature { padding: 36px 24px; }
+      .review-grid { grid-template-columns: 1fr; }
+      #book { padding: 112px 24px; }
+      #footer { padding: 28px 24px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <p id="loader-quote"></p>
+  <p id="loader-attr"></p>
+</div>
+
+<!-- GRAIN CANVAS -->
+<canvas id="grain"></canvas>
+
+
+<div id="page">
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="option3.html" id="nav-spinner" aria-label="RAWWCUTS">
+    <svg class="spinner-ring" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="sc" d="M 80,80 m -56,0 a 56,56 0 1,1 112,0 a 56,56 0 1,1 -112,0"/>
+      </defs>
+      <text class="spinner-text">
+        <textPath href="#sc" startOffset="0%">RAWWCUTS &nbsp;·&nbsp; RAWWCUTS &nbsp;·&nbsp; RAWWCUTS &nbsp;·&nbsp;</textPath>
+      </text>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="https://booksy.com/en-us/597339_rawwcuts_barber-shop_15945_boca-raton" class="nav-book" target="_blank" rel="noopener noreferrer">Book Now</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-photo" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-ghost" aria-hidden="true">RW</div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">South Florida &mdash; Est. 2020</p>
+    <h1 class="hero-h1">
+      The cut<br>
+      you <em>actually</em><br>
+      deserve.
+    </h1>
+    <p class="hero-sub">Raluis Gonzalez &mdash; Precision. Craft. Character.</p>
+    <a href="https://booksy.com/en-us/597339_rawwcuts_barber-shop_15945_boca-raton" class="hero-cta" target="_blank" rel="noopener noreferrer">Book Appointment</a>
+  </div>
+  <div class="hero-badge" aria-label="5.0 star rating">
+    <div class="badge-num" id="badgeNum">0.0</div>
+    <div class="badge-stars">★★★★★</div>
+    <div class="badge-lbl">Perfect Rating</div>
+  </div>
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <div class="scroll-bar"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div id="ticker">
+  <div class="t-belt">
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Hands down the best barber I've been to in years."</p><p class="tc-who">Leo &mdash; Skin Fade</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Best barber in South Florida. Hands down."</p><p class="tc-who">Aston &mdash; Skin Fade</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Raluis is the Best. Clean, relaxing, professional."</p><p class="tc-who">Allison &mdash; Regular Haircut</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Very professional and clean cuts. Every single time."</p><p class="tc-who">Feruz &mdash; Skin Fade</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"5 stars as always. Never misses."</p><p class="tc-who">Austin &mdash; Skin Fade</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Great as always. Quick, clean, consistent."</p><p class="tc-who">Michael &mdash; Skin Fade + Beard</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"A rare gem of a barber. Really hard to find."</p><p class="tc-who">Leo &mdash; Skin Fade</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Took his time and care. Professional job."</p><p class="tc-who">Mark &mdash; Regular Haircut</p></div>
+    <!-- dup -->
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Hands down the best barber I've been to in years."</p><p class="tc-who">Leo &mdash; Skin Fade</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Best barber in South Florida. Hands down."</p><p class="tc-who">Aston &mdash; Skin Fade</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Raluis is the Best. Clean, relaxing, professional."</p><p class="tc-who">Allison &mdash; Regular Haircut</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Very professional and clean cuts. Every single time."</p><p class="tc-who">Feruz &mdash; Skin Fade</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"5 stars as always. Never misses."</p><p class="tc-who">Austin &mdash; Skin Fade</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Great as always. Quick, clean, consistent."</p><p class="tc-who">Michael &mdash; Skin Fade + Beard</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"A rare gem of a barber. Really hard to find."</p><p class="tc-who">Leo &mdash; Skin Fade</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Took his time and care. Professional job."</p><p class="tc-who">Mark &mdash; Regular Haircut</p></div>
+  </div>
+</div>
+
+<!-- ── SERVICES LIST ── -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <span class="s-eyebrow">The Menu</span>
+      <h2 class="s-heading">The <em>Services</em></h2>
+      <p class="services-intro">Raluis Gonzalez doesn't just cut hair — he reads the room. Your energy, your vibe, your vision. Every appointment is an exercise in patience, precision, and conversation. This is the kind of craft you feel in the chair and wear out the door.</p>
+    </div>
+    <a href="https://booksy.com/en-us/597339_rawwcuts_barber-shop_15945_boca-raton" class="svc-book-btn" target="_blank" rel="noopener noreferrer" style="position:relative;z-index:1;align-self:flex-start;margin-top:8px;">Book Now</a>
+  </div>
+  <ul class="svc-list">
+    <li class="svc-row">
+      <span class="svc-row-idx">01</span>
+      <div><div class="svc-row-name">Regular Haircut</div><div class="svc-row-desc">Length on the sides starting from a #1 and above.</div></div>
+      <div class="svc-row-meta">30 min</div>
+      <div class="svc-row-price">$50</div>
+    </li>
+    <li class="svc-row">
+      <span class="svc-row-idx">02</span>
+      <div><div class="svc-row-name">Regular + Beard</div><div class="svc-row-desc">Length from a #1 and above, plus a full beard sculpt.</div></div>
+      <div class="svc-row-meta">40 min</div>
+      <div class="svc-row-price">$55</div>
+    </li>
+    <li class="svc-row">
+      <span class="svc-row-idx">03</span>
+      <div><div class="svc-row-name">Skin Fade</div><div class="svc-row-desc">Starting from a 0 over the ears and back. The signature cut.</div></div>
+      <div class="svc-row-meta">55 min</div>
+      <div class="svc-row-price">$60</div>
+    </li>
+    <li class="svc-row">
+      <span class="svc-row-idx">04</span>
+      <div><div class="svc-row-name">Skin Fade + Beard</div><div class="svc-row-desc">Skin fade with full beard sculpt. The full package.</div></div>
+      <div class="svc-row-meta">55 min</div>
+      <div class="svc-row-price">$65</div>
+    </li>
+    <li class="svc-row">
+      <span class="svc-row-idx">05</span>
+      <div><div class="svc-row-name">Blowout Taper Fade</div><div class="svc-row-desc">Skin on the temples and back. Textured on top.</div></div>
+      <div class="svc-row-meta">55 min</div>
+      <div class="svc-row-price">$60</div>
+    </li>
+    <li class="svc-row">
+      <span class="svc-row-idx">06</span>
+      <div><div class="svc-row-name">Blowout + Beard</div><div class="svc-row-desc">Skin on sideburns and back, plus full beard.</div></div>
+      <div class="svc-row-meta">55 min</div>
+      <div class="svc-row-price">$65</div>
+    </li>
+    <li class="svc-row">
+      <span class="svc-row-idx">07</span>
+      <div><div class="svc-row-name">Fade + Enhancements</div><div class="svc-row-desc">Semi-permanent treatment. Makes the hairline sharper and more defined.</div></div>
+      <div class="svc-row-meta">55 min</div>
+      <div class="svc-row-price">$75</div>
+    </li>
+    <li class="svc-row">
+      <span class="svc-row-idx">08</span>
+      <div><div class="svc-row-name">Fade + Beard + Enhancements</div><div class="svc-row-desc">The full works. Skin fade, beard sculpt, and enhancement treatment.</div></div>
+      <div class="svc-row-meta">85 min</div>
+      <div class="svc-row-price">$80</div>
+    </li>
+  </ul>
+</section>
+
+<!-- ── WORK ── -->
+<section id="work">
+  <div class="work-header">
+    <div>
+      <span class="s-eyebrow">The Portfolio</span>
+      <h2 class="s-heading">The <em>Work</em></h2>
+    </div>
+    <span class="work-meta">South Florida</span>
+  </div>
+  <div class="work-carousel">
+    <div class="work-belt">
+      <div class="w-slide"><img src="Photos/b73a79721c6c4eaaa231abb753f310-rawwcuts-inspiration-cfef0310bb864e41bcbd5af1f0543f-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/a04a132aed9449c5a4a47d30d45a7f-rawwcuts-inspiration-c07a90c5e7c34eeea1065ff7faa1a2-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/20067896aaa44a9baae571c0b078c3-rawwcuts-inspiration-56465d28f04640d9b9e4f6eaa98f66-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/23a9657f00ec4aa39998bfd2da824e-rawwcuts-inspiration-0857dbb865fa44f7832c123c7f54f2-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/d11ffacc41f8415080995eaf33ad02-rawwcuts-inspiration-e0e2f113aa354c13908151bf8fb6a9-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/36a6bb793fe54caabe6bd82f0296b9-rawwcuts-inspiration-a1b09836d1fb43cbb11e129c94daa9-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/bb05d6f11a1e40699d30f400798261-rawwcuts-inspiration-69b49dd40c66477e9b03f43735aaa8-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/676149b7ff7c4db79c0ee02be2a0cf-rawwcuts-inspiration-73bdb4fb792244b690ec251d35609d-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/55a517ff773c4edb8f0938c9e60a67-rawwcuts-inspiration-7914a5d5d89d4682affdfe97691136-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/189208b3fae04ec08e2053cdadf67c-rawwcuts-inspiration-1b568534b5ac4609a7f8b822c8ba20-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/b0875459dc1c45149b7fd9dcf19935-rawwcuts-inspiration-07aab23442254cd091816ebde6bf53-booksy.jpeg" alt="" loading="lazy"></div>
+      <!-- dup for seamless loop -->
+      <div class="w-slide"><img src="Photos/b73a79721c6c4eaaa231abb753f310-rawwcuts-inspiration-cfef0310bb864e41bcbd5af1f0543f-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/a04a132aed9449c5a4a47d30d45a7f-rawwcuts-inspiration-c07a90c5e7c34eeea1065ff7faa1a2-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/20067896aaa44a9baae571c0b078c3-rawwcuts-inspiration-56465d28f04640d9b9e4f6eaa98f66-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/23a9657f00ec4aa39998bfd2da824e-rawwcuts-inspiration-0857dbb865fa44f7832c123c7f54f2-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/d11ffacc41f8415080995eaf33ad02-rawwcuts-inspiration-e0e2f113aa354c13908151bf8fb6a9-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/36a6bb793fe54caabe6bd82f0296b9-rawwcuts-inspiration-a1b09836d1fb43cbb11e129c94daa9-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/bb05d6f11a1e40699d30f400798261-rawwcuts-inspiration-69b49dd40c66477e9b03f43735aaa8-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/676149b7ff7c4db79c0ee02be2a0cf-rawwcuts-inspiration-73bdb4fb792244b690ec251d35609d-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/55a517ff773c4edb8f0938c9e60a67-rawwcuts-inspiration-7914a5d5d89d4682affdfe97691136-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/189208b3fae04ec08e2053cdadf67c-rawwcuts-inspiration-1b568534b5ac4609a7f8b822c8ba20-booksy.jpeg" alt="" loading="lazy"></div>
+      <div class="w-slide"><img src="Photos/b0875459dc1c45149b7fd9dcf19935-rawwcuts-inspiration-07aab23442254cd091816ebde6bf53-booksy.jpeg" alt="" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="mq-strip" style="margin-top:2px;" aria-hidden="true">
+    <div class="mq-inner">
+      <span class="mq-item">Skin Fade<span class="mq-dot"></span></span><span class="mq-item">South Florida<span class="mq-dot"></span></span><span class="mq-item">Raluis Gonzalez<span class="mq-dot"></span></span><span class="mq-item">Blowout Fade<span class="mq-dot"></span></span><span class="mq-item">Precision Cuts<span class="mq-dot"></span></span><span class="mq-item">True Craftsmanship<span class="mq-dot"></span></span><span class="mq-item">Enhancements<span class="mq-dot"></span></span><span class="mq-item">5.0 Rating<span class="mq-dot"></span></span>
+      <span class="mq-item">Skin Fade<span class="mq-dot"></span></span><span class="mq-item">South Florida<span class="mq-dot"></span></span><span class="mq-item">Raluis Gonzalez<span class="mq-dot"></span></span><span class="mq-item">Blowout Fade<span class="mq-dot"></span></span><span class="mq-item">Precision Cuts<span class="mq-dot"></span></span><span class="mq-item">True Craftsmanship<span class="mq-dot"></span></span><span class="mq-item">Enhancements<span class="mq-dot"></span></span><span class="mq-item">5.0 Rating<span class="mq-dot"></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOK ── -->
+<section id="book">
+  <div class="book-ghost" aria-hidden="true">BOOK</div>
+  <div class="book-inner">
+    <span class="s-eyebrow" style="justify-content:center;display:flex;">Reserve Your Chair</span>
+    <h2 class="book-h">Your turn<br>in the <em>chair.</em></h2>
+    <p class="book-sub">Precision cuts. Perfect fades. Real craftsmanship. Book with Raluis Gonzalez and see why the chair speaks for itself.</p>
+    <div class="book-btns">
+      <a href="https://booksy.com/en-us/597339_rawwcuts_barber-shop_15945_boca-raton" class="book-btn" target="_blank" rel="noopener noreferrer">Book on Booksy</a>
+      <a href="#reviews" class="book-btn ghost">Read Reviews</a>
+    </div>
+    <a href="https://maps.google.com/?q=7112+Beracasa+Way+135+Boca+Raton+FL+33433" class="book-address" target="_blank" rel="noopener noreferrer">7112 Beracasa Way, Suite 135 · Boca Raton, FL 33433</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="footer">
+  <div class="ft-logo">RAWWCUTS</div>
+  <div class="ft-copy">© 2026 Raluis Gonzalez · South Florida</div>
+  <a href="https://maps.google.com/?q=7112+Beracasa+Way+135+Boca+Raton+FL+33433" class="ft-address" target="_blank" rel="noopener noreferrer">7112 Beracasa Way, Suite 135 · Boca Raton, FL 33433</a>
+  <nav class="ft-nav">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#reviews">Reviews</a>
+    <a href="https://booksy.com/en-us/597339_rawwcuts_barber-shop_15945_boca-raton" target="_blank" rel="noopener noreferrer">Book</a>
+  </nav>
+</footer>
+
+</div><!-- /page -->
+
+<script>
+// ── LOADER ──
+(function() {
+  const quote  = document.getElementById('loader-quote');
+  const attr   = document.getElementById('loader-attr');
+  const loader = document.getElementById('loader');
+
+  const steps = [
+    { q: '"Never misses."',                              a: '— Austin · Skin Fade'           },
+    { q: '"Best barber in South Florida. Hands down."',  a: '— Aston · Skin Fade'            },
+    { q: '"True craftsmanship. Look no further."',       a: '— Leo · Skin Fade'              },
+  ];
+
+  let i = 0;
+  function show(idx) {
+    quote.classList.remove('on');
+    attr.classList.remove('on');
+    setTimeout(() => {
+      quote.textContent = steps[idx].q;
+      attr.textContent  = steps[idx].a;
+      quote.classList.add('on');
+      attr.classList.add('on');
+    }, 280);
+  }
+  show(0);
+
+  const iv = setInterval(() => {
+    i++;
+    if (i >= steps.length) {
+      clearInterval(iv);
+      setTimeout(() => {
+        loader.classList.add('done');
+        document.getElementById('page').style.visibility = 'visible';
+      }, 1100);
+    } else {
+      show(i);
+    }
+  }, 1200);
+})();
+
+
+// ── GRAIN CANVAS ──
+(function() {
+  const canvas = document.getElementById('grain');
+  const ctx = canvas.getContext('2d');
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  function draw() {
+    const w = canvas.width, h = canvas.height;
+    const img = ctx.createImageData(w, h);
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.random() * 255;
+      d[i]=d[i+1]=d[i+2]=v; d[i+3]=17;
+    }
+    ctx.putImageData(img, 0, 0);
+    requestAnimationFrame(draw);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  draw();
+})();
+
+
+// ── NAV ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('stuck', window.scrollY > 60), { passive: true });
+
+// ── HERO PARALLAX ──
+const heroBg = document.getElementById('heroBg');
+window.addEventListener('scroll', () => {
+  if (window.scrollY < window.innerHeight * 1.2)
+    heroBg.style.transform = `translateY(${window.scrollY * 0.28}px)`;
+}, { passive: true });
+
+// ── RATING COUNT-UP ──
+(function() {
+  const el = document.getElementById('badgeNum');
+  let started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    const dur = 2000;
+    let t0 = null;
+    function ease(t) { return 1 - Math.pow(2,-10*t); }
+    function tick(ts) {
+      if (!t0) t0 = ts;
+      const p = Math.min((ts-t0)/dur, 1);
+      el.textContent = (5*ease(p)).toFixed(1);
+      if (p<1) requestAnimationFrame(tick); else el.textContent='5.0';
+    }
+    requestAnimationFrame(tick);
+  }
+  // start after loader clears
+  setTimeout(start, 5000);
+})();
+
+</script>
+</body>
+</html>
